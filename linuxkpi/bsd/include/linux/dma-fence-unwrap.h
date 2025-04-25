@@ -54,4 +54,6 @@ struct dma_fence *__dma_fence_unwrap_merge(unsigned int num_fences,
 		__dma_fence_unwrap_merge(ARRAY_SIZE(__f), __f, __c);	\
 	})
 
+int dma_fence_dedup_array(struct dma_fence **fences, int num_fences);
+
 #endif /* _LINUXKPI_LINUX_DMA_FENCE_UNWRAP_H_ */

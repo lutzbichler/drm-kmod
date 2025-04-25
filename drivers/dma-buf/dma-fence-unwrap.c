@@ -192,3 +192,18 @@ __dma_fence_unwrap_merge(unsigned int num_fences, struct dma_fence **fences,
 	}
 	return (&array->base);
 }
+
+int dma_fence_dedup_array(struct dma_fence **fences, int num_fences)
+{
+        unsigned int i, out;
+
+        qsort(fences, num_fences, sizeof(*fences), fence_cmp);
+        for (out = 1, i = 1; i < num_fences; i++) {
+                if (fences[i]->context == fences[out - 1]->context)
+                        dma_fence_put(fences[i]);
+                else
+                        fences[out++] = fences[i];
+        }
+
+        return (out);
+}
