@@ -185,7 +185,7 @@ __dma_fence_unwrap_merge(unsigned int num_fences, struct dma_fence **fences,
 
 	/* The array takes over the references and the vector. */
 	array = dma_fence_array_create(set.n, set.v,
-	    dma_fence_context_alloc(1), 1, false);
+	    dma_fence_context_alloc(1), 1);
 	if (array == NULL) {
 		fence_set_release(&set);
 		return (NULL);
