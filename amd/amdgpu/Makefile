@@ -1800,6 +1800,7 @@ CWARNFLAGS.sienna_cichlid_ppt.c=		-Wno-missing-prototypes -Wno-uninitialized -Wn
 CWARNFLAGS.smuio_v9_0.c=			-Wno-missing-prototypes
 CWARNFLAGS.smuio_v11_0.c=			-Wno-missing-prototypes
 CWARNFLAGS.smuio_v13_0.c=			-Wno-missing-prototypes
+CWARNFLAGS.soc_v1_0.c=				-Wno-unused-variable
 CWARNFLAGS.umc_v6_7.c=				-Wno-unused-function
 CWARNFLAGS.umc_v8_10.c=				-Wno-missing-prototypes -Wno-unused-but-set-variable
 CWARNFLAGS.vangogh_ppt.c=			-Wno-missing-prototypes -Wno-unused-but-set-variable -Wno-initializer-overrides
