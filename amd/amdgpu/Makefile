@@ -1484,6 +1484,7 @@ SRCS+=	amdgpu_pmu.c
 # ras/ras_mgr
 SRCS+= amdgpu_ras_cmd.c \
 	amdgpu_ras_eeprom_i2c.c \
+	amdgpu_ras_mce.c \
 	amdgpu_ras_mgr.c \
 	amdgpu_ras_mp1_v13_0.c \
 	amdgpu_ras_nbio_v7_9.c \
