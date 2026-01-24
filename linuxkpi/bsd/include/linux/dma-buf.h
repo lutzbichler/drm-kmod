@@ -164,7 +164,7 @@ void dma_buf_unmap_attachment(struct dma_buf_attachment *dba,
     struct sg_table *sg, enum dma_data_direction dir);
 void dma_buf_unmap_attachment_unlocked(struct dma_buf_attachment *dba,
   struct sg_table *sgt, enum dma_data_direction dir);
-void dma_buf_move_notify(struct dma_buf *db);
+void dma_buf_invalidate_mappings(struct dma_buf *db);
 int dma_buf_vmap(struct dma_buf *db, struct iosys_map *map);
 void dma_buf_vunmap(struct dma_buf *db, struct iosys_map *map);
 int dma_buf_fd(struct dma_buf *db, int flags);
