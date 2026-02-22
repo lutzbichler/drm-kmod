@@ -109,7 +109,7 @@ fence_set_add(struct fence_set *set, struct dma_fence *f)
 
 	if (set->n == set->cap) {
 		ncap = set->cap == 0 ? 8 : set->cap * 2;
-		nv = kmalloc_objs(*nv, ncap, GFP_KERNEL);
+		nv = kmalloc_objs(*nv, ncap);
 		if (nv == NULL)
 			return (-ENOMEM);
 		if (set->n > 0)
@@ -193,7 +193,8 @@ __dma_fence_unwrap_merge(unsigned int num_fences, struct dma_fence **fences,
 	return (&array->base);
 }
 
-int dma_fence_dedup_array(struct dma_fence **fences, int num_fences)
+int
+dma_fence_dedup_array(struct dma_fence **fences, int num_fences)
 {
         unsigned int i, out;
 
@@ -207,4 +208,3 @@ int dma_fence_dedup_array(struct dma_fence **fences, int num_fences)
 
         return (out);
 }
-
