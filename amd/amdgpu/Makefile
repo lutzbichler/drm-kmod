@@ -1500,6 +1500,7 @@ SRCS+=	aca.c \
 	eeprom.c \
 	eeprom_fw.c \
 	log_ring.c \
+	ras_aca_v5_0.c \
 	ras_cper.c \
 	ras_gfx.c \
 	ras_gfx_v9_0.c \
