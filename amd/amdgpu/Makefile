@@ -1504,6 +1504,7 @@ SRCS+=	aca.c \
 	ras_cper.c \
 	ras_gfx.c \
 	ras_gfx_v9_0.c \
+	ras_mce.c \
 	ras_mp1.c \
 	ras_mp1_v13_0.c \
 	ras_nbio.c \
