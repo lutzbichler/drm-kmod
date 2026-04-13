@@ -1512,6 +1512,7 @@ SRCS+=	aca.c \
 	ras_process.c \
 	ras_psp.c \
 	ras_psp_v13_0.c \
+	ras_psp_v15_0.c \
 	ras_umc.c \
 	ras_umc_v12_0.c
 
