@@ -3749,7 +3749,8 @@ void amdgpu_dm_update_freesync_caps(struct drm_connector *connector,
 		if (vsdb_info.replay_mode) {
 			amdgpu_dm_connector->as_type = ADAPTIVE_SYNC_TYPE_EDP;
 		}
-	} else if (has_vsdb && sink->sink_signal == SIGNAL_TYPE_HDMI_TYPE_A) {
+	} else if (has_vsdb && (sink->sink_signal == SIGNAL_TYPE_HDMI_TYPE_A ||
+				sink->sink_signal == SIGNAL_TYPE_HDMI_FRL)) {
 		sink->edid_caps.freesync_vcp_code = vsdb_info.freesync_mccs_vcp_code;
 
 		if (vsdb_info.freesync_supported &&
