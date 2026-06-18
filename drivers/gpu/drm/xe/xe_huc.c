@@ -251,7 +251,11 @@ int xe_huc_auth(struct xe_huc *huc, enum xe_huc_auth_types type)
 		return -ENOEXEC;
 
 #ifdef __FreeBSD__
-	if (type == XE_HUC_AUTH_VIA_GUC && huc->fw.has_gsc_headers) // no MEI driver
+	/*
+	 * Firmware with GSC headers requires authentication via GSC.
+	 * GuC auth will not work for such firmware, so skip it.
+	 */
+	if (type == XE_HUC_AUTH_VIA_GUC && huc->fw.has_gsc_headers)
 		return 0;
 #endif
 
