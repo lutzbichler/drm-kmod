@@ -108,8 +108,15 @@ int xe_mmio_probe_early(struct xe_device *xe)
 #ifdef __linux__
 	xe->mmio.regs = pci_iomap(pdev, GTTMMADR_BAR, 0);
 #elif defined(__FreeBSD__)
+	/*
+	 * On FreeBSD, pci_iomap() goes through bus_alloc_resource_any()
+	 * which can conflict with pre-existing BAR allocations from
+	 * EFI/VGA console boot code, resulting in an incomplete mapping.
+	 * Use ioremap() with the physical address directly, matching
+	 * what i915 does in intel_uncore_setup_mmio().
+	 */
 	xe->mmio.regs = ioremap(pci_resource_start(pdev, GTTMMADR_BAR),
-						xe->mmio.size);
+				xe->mmio.size);
 #endif
 	if (!xe->mmio.regs) {
 		drm_err(&xe->drm, "failed to map registers\n");

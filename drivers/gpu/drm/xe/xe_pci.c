@@ -762,7 +762,13 @@ static int xe_info_init(struct xe_device *xe,
 			continue;
 
 #ifdef __FreeBSD__
-		drm_info(&xe->drm, "Skipping media GT - MEI driver not yet available on FreeBSD!\n");
+		/*
+		 * Skip standalone media GT on FreeBSD. FreeBSD lacks MEI driver support
+		 * needed for GSC proxy, which causes GuC authentication to fail on the
+		 * media GT.
+		 */
+		drm_info(&xe->drm,
+			 "Skipping media GT - MEI driver not available on FreeBSD\n");
 		continue;
 #endif
 
