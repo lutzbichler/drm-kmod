@@ -198,6 +198,9 @@ dma_fence_dedup_array(struct dma_fence **fences, int num_fences)
 {
         unsigned int i, out;
 
+	if (num_fences < 2)
+		return (0);
+
         qsort(fences, num_fences, sizeof(*fences), fence_cmp);
         for (out = 1, i = 1; i < num_fences; i++) {
                 if (fences[i]->context == fences[out - 1]->context)
