@@ -141,14 +141,14 @@ fence_set_one_per_context(struct fence_set *set)
 }
 
 struct dma_fence *
-__dma_fence_unwrap_merge(unsigned int num_fences, struct dma_fence **fences,
+__dma_fence_unwrap_merge(size_t num_fences, struct dma_fence **fences,
     struct dma_fence_unwrap *iter)
 {
 	struct fence_set set = { NULL, 0, 0 };
 	struct dma_fence_array *array;
 	struct dma_fence *f, *res;
 	ktime_t newest, t;
-	unsigned int i;
+	size_t i;
 	int err = 0;
 
 	/*
@@ -193,10 +193,10 @@ __dma_fence_unwrap_merge(unsigned int num_fences, struct dma_fence **fences,
 	return (&array->base);
 }
 
-int
-dma_fence_dedup_array(struct dma_fence **fences, int num_fences)
+size_t
+dma_fence_dedup_array(struct dma_fence **fences, size_t num_fences)
 {
-        unsigned int i, out;
+       	size_t i, out;
 
 	if (num_fences < 2)
 		return (0);
