@@ -26,6 +26,8 @@
 #ifndef _LINUXKPI_LINUX_DMA_FENCE_UNWRAP_H_
 #define	_LINUXKPI_LINUX_DMA_FENCE_UNWRAP_H_
 
+#include <linux/types.h>
+
 struct dma_fence;
 
 struct dma_fence_unwrap {
@@ -42,7 +44,7 @@ struct dma_fence *dma_fence_unwrap_next(struct dma_fence_unwrap *cursor);
 	for (fence = dma_fence_unwrap_first(head, cursor); fence;	\
 	     fence = dma_fence_unwrap_next(cursor))
 
-struct dma_fence *__dma_fence_unwrap_merge(unsigned int num_fences,
+struct dma_fence *__dma_fence_unwrap_merge(size_t num_fences,
 					   struct dma_fence **fences,
 					   struct dma_fence_unwrap *cursors);
 
@@ -54,6 +56,6 @@ struct dma_fence *__dma_fence_unwrap_merge(unsigned int num_fences,
 		__dma_fence_unwrap_merge(ARRAY_SIZE(__f), __f, __c);	\
 	})
 
-int dma_fence_dedup_array(struct dma_fence **fences, int num_fences);
+size_t dma_fence_dedup_array(struct dma_fence **fences, size_t num_fences);
 
 #endif /* _LINUXKPI_LINUX_DMA_FENCE_UNWRAP_H_ */
