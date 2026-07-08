@@ -1502,6 +1502,7 @@ SRCS+=	aca.c \
 	eeprom_fw.c \
 	log_ring.c \
 	ras_aca_v5_0.c \
+	ras_bert.c \
 	ras_cper.c \
 	ras_eeprom_mgr.c \
 	ras_gfx.c \
