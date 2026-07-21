@@ -575,6 +575,7 @@ SRCS+=	amdgpu_afmt.c \
 	nbio_v7_7.c \
 	nbio_v7_9.c \
 	nbio_v7_11.c \
+	nbio_v7_11_5.c \
 	navi10_ih.c \
 	nv.c \
 	psp_v3_1.c \
