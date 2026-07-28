@@ -172,8 +172,7 @@ SRCS+=	xe_display.c \
 	xe_frontbuffer.c \
 	xe_hdcp_gsc.c \
 	xe_initial_plane.c \
-	xe_panic.c \
-	xe_tdf.c
+	xe_panic.c
 
 # GPL-2.0
 SRCS+=	xe_pt_walk.c
