@@ -1353,7 +1353,6 @@ SRCS+=	soc_and_ip_translator.c \
 # display/dc
 SRCS+=	dc_helper.c \
 	dc_dmub_srv.c \
-	dc_edid_parser.c \
 	dc_spl_translate.c
 
 # display/dmub/src
