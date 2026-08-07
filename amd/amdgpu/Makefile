@@ -1319,9 +1319,7 @@ SRCS+=	dc_spl.c \
 	dc_spl_filters.c \
 	dc_spl_isharp_filters.c \
 	dc_spl_scl_easf_filters.c \
-	dc_spl_scl_filters.c \
-	spl_custom_float.c \
-	spl_fixpt31_32.c
+	dc_spl_scl_filters.c
 
 # display/dc/dio/virtual
 SRCS+=	virtual_link_encoder.c \
