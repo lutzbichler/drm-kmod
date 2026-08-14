@@ -95,6 +95,7 @@ SRCS=	xe_amc.c \
 	xe_hw_fence.c \
 	xe_irq.c \
 	xe_late_bind_fw.c \
+	xe_log.c \
 	xe_lrc.c \
 	xe_memirq.c \
 	xe_mem_pool.c \
