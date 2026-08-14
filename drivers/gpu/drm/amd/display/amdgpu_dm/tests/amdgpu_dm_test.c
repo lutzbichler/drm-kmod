@@ -326,7 +326,7 @@ static void dm_test_fill_color_attr_rgb_format(struct kunit *test)
 	plane_state.color_encoding = DRM_COLOR_YCBCR_BT709;
 	plane_state.color_range = DRM_COLOR_YCBCR_FULL_RANGE;
 
-	ret = fill_plane_color_attributes(&plane_state,
+	ret = fill_plane_color_attributes(NULL, &plane_state,
 					  SURFACE_PIXEL_FORMAT_GRPH_ARGB8888,
 					  &color_space);
 	KUNIT_EXPECT_EQ(test, ret, 0);
@@ -346,7 +346,7 @@ static void dm_test_fill_color_attr_bt601_full(struct kunit *test)
 	plane_state.color_encoding = DRM_COLOR_YCBCR_BT601;
 	plane_state.color_range = DRM_COLOR_YCBCR_FULL_RANGE;
 
-	ret = fill_plane_color_attributes(&plane_state,
+	ret = fill_plane_color_attributes(NULL, &plane_state,
 					  SURFACE_PIXEL_FORMAT_VIDEO_420_YCbCr,
 					  &color_space);
 	KUNIT_EXPECT_EQ(test, ret, 0);
@@ -366,7 +366,7 @@ static void dm_test_fill_color_attr_bt601_limited(struct kunit *test)
 	plane_state.color_encoding = DRM_COLOR_YCBCR_BT601;
 	plane_state.color_range = DRM_COLOR_YCBCR_LIMITED_RANGE;
 
-	ret = fill_plane_color_attributes(&plane_state,
+	ret = fill_plane_color_attributes(NULL, &plane_state,
 					  SURFACE_PIXEL_FORMAT_VIDEO_420_YCbCr,
 					  &color_space);
 	KUNIT_EXPECT_EQ(test, ret, 0);
@@ -387,7 +387,7 @@ static void dm_test_fill_color_attr_bt709_full(struct kunit *test)
 	plane_state.color_encoding = DRM_COLOR_YCBCR_BT709;
 	plane_state.color_range = DRM_COLOR_YCBCR_FULL_RANGE;
 
-	ret = fill_plane_color_attributes(&plane_state,
+	ret = fill_plane_color_attributes(NULL, &plane_state,
 					  SURFACE_PIXEL_FORMAT_VIDEO_420_YCbCr,
 					  &color_space);
 	KUNIT_EXPECT_EQ(test, ret, 0);
@@ -407,7 +407,7 @@ static void dm_test_fill_color_attr_bt709_limited(struct kunit *test)
 	plane_state.color_encoding = DRM_COLOR_YCBCR_BT709;
 	plane_state.color_range = DRM_COLOR_YCBCR_LIMITED_RANGE;
 
-	ret = fill_plane_color_attributes(&plane_state,
+	ret = fill_plane_color_attributes(NULL, &plane_state,
 					  SURFACE_PIXEL_FORMAT_VIDEO_420_YCbCr,
 					  &color_space);
 	KUNIT_EXPECT_EQ(test, ret, 0);
@@ -428,7 +428,7 @@ static void dm_test_fill_color_attr_bt2020_full(struct kunit *test)
 	plane_state.color_encoding = DRM_COLOR_YCBCR_BT2020;
 	plane_state.color_range = DRM_COLOR_YCBCR_FULL_RANGE;
 
-	ret = fill_plane_color_attributes(&plane_state,
+	ret = fill_plane_color_attributes(NULL, &plane_state,
 					  SURFACE_PIXEL_FORMAT_VIDEO_420_YCbCr,
 					  &color_space);
 	KUNIT_EXPECT_EQ(test, ret, 0);
@@ -449,7 +449,7 @@ static void dm_test_fill_color_attr_bt2020_limited(struct kunit *test)
 	plane_state.color_encoding = DRM_COLOR_YCBCR_BT2020;
 	plane_state.color_range = DRM_COLOR_YCBCR_LIMITED_RANGE;
 
-	ret = fill_plane_color_attributes(&plane_state,
+	ret = fill_plane_color_attributes(NULL, &plane_state,
 					  SURFACE_PIXEL_FORMAT_VIDEO_420_YCbCr,
 					  &color_space);
 	KUNIT_EXPECT_EQ(test, ret, 0);
@@ -470,7 +470,7 @@ static void dm_test_fill_color_attr_invalid_encoding(struct kunit *test)
 	plane_state.color_encoding = 99;
 	plane_state.color_range = DRM_COLOR_YCBCR_FULL_RANGE;
 
-	ret = fill_plane_color_attributes(&plane_state,
+	ret = fill_plane_color_attributes(NULL, &plane_state,
 					  SURFACE_PIXEL_FORMAT_VIDEO_420_YCbCr,
 					  &color_space);
 	KUNIT_EXPECT_EQ(test, ret, -EINVAL);
