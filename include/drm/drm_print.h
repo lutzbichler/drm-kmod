@@ -655,6 +655,9 @@ static inline struct device *__drm_to_dev(const struct drm_device *drm)
 #define __drm_printk(drm, level, type, fmt, ...)			\
 	dev_##level##type(__drm_to_dev(drm), "[drm] " fmt, ##__VA_ARGS__)
 
+#define drm_warn_ratelimited(drm, fmt, ...)				\
+	__drm_printk((drm), warn, _ratelimited, fmt, ##__VA_ARGS__)
+
 
 #define drm_info(drm, fmt, ...)					\
 	__drm_printk((drm), info,, fmt, ##__VA_ARGS__)
