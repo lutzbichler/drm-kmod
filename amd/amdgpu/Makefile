@@ -1497,12 +1497,12 @@ SRCS+=	amdgpu_ras_bert.c \
 # ras/core
 SRCS+=	aca.c \
 	aca_v1_0.c \
+	aca_v5_0.c \
 	cmd.c \
 	core.c \
 	eeprom.c \
 	eeprom_fw.c \
 	log_ring.c \
-	ras_aca_v5_0.c \
 	ras_bert.c \
 	ras_cper.c \
 	ras_eeprom_mgr.c \
