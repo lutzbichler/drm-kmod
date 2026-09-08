@@ -209,7 +209,7 @@ static vm_fault_t xe_mmio_gem_vm_fault(struct vm_fault *vmf)
 	struct xe_mmio_gem *obj = to_xe_mmio_gem(base);
 	struct drm_device *dev = base->dev;
 	vm_fault_t ret = VM_FAULT_NOPAGE;
-	unsigned long i;
+	unsigned long addr, pfn;
 	int idx;
 
 	if (!drm_dev_enter(dev, &idx)) {
@@ -226,18 +226,18 @@ static vm_fault_t xe_mmio_gem_vm_fault(struct vm_fault *vmf)
         VM_OBJECT_WLOCK(vma->vm_obj);
 #endif
 
-	for (i = 0; i < base->size; i += PAGE_SIZE) {
-		unsigned long addr = vma->vm_start + i;
-		unsigned long phys_addr = obj->phys_addr + i;
-
+	pfn = PHYS_PFN(obj->phys_addr);
+	for (addr = vma->vm_start; addr < vma->vm_end; addr += PAGE_SIZE) {
 #ifdef __linux__
-		ret = vmf_insert_pfn(vma, addr, PHYS_PFN(phys_addr));
+		ret = vmf_insert_pfn(vma, addr, pfn);
 #elif defined(__FreeBSD__)
-		ret = lkpi_vmf_insert_pfn_prot_locked(vma, addr, PHYS_PFN(phys_addr),
+		ret = lkpi_vmf_insert_pfn_prot_locked(vma, addr, pfn,
 			vma->vm_page_prot);
 #endif
 		if (ret & VM_FAULT_ERROR)
 			break;
+
+		pfn++;
 	}
 
 #ifdef __FreeBSD__
