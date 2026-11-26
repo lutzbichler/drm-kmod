@@ -4,6 +4,7 @@
 *.ko
 TAGS
 amd/amdgpu/*.h
+amd/amdgpu/*_if.c
 amd/amdgpu/i386
 amd/amdgpu/x86
 amd/amdgpu/machine
@@ -13,7 +14,8 @@ amd/amdkfd/i386
 amd/amdkfd/x86
 amd/amdkfd/machine
 amd/amdkfd/export_syms
-dmabuf/bus_if.h
+dmabuf/*.h
+dmabuf/*_if.c
 dmabuf/device_if.h
 dmabuf/export_syms
 dmabuf/machine
@@ -24,6 +26,7 @@ dmabuf/vnode_if_typedef.h
 dmabuf/i386
 dmabuf/x86
 drm/*.h
+drm/*_if.c
 drm/i386
 drm/x86
 drm/machine
@@ -35,6 +38,7 @@ dummygfx/x86
 dummygfx/machine
 dummygfx/export_syms
 i915/*.h
+i915/*_if.c
 i915/i386
 i915/x86
 i915/machine
@@ -55,11 +59,13 @@ linuxkpi_video/x86
 linuxkpi_video/machine
 linuxkpi_video/export_syms
 radeon/*.h
+radeon/*_if.c
 radeon/i386
 radeon/x86
 radeon/machine
 radeon/export_syms
 ttm/*.h
+ttm/*_if.c
 ttm/i386
 ttm/x86
 ttm/machine
