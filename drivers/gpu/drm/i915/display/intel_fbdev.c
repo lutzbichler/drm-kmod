@@ -135,14 +135,6 @@ static void intel_fbdev_fb_destroy(struct fb_info *info)
 	struct intel_display *display = to_intel_display(fb_helper->client.dev);
 	struct intel_fbdev *ifbdev = to_intel_fbdev(fb_helper);
 
-#ifdef __FreeBSD__
-	unregister_fictitious_range(
-		fb_helper->dev,
-		fb_helper->info->fix.smem_start,
-		fb_helper->info->fix.smem_len);
-#endif
-
-
 	drm_fb_helper_fini(fb_helper);
 
 	/*
@@ -362,23 +354,6 @@ int intel_fbdev_driver_fbdev_probe(struct drm_fb_helper *helper,
 	ret = intel_bo_fbdev_fill_info(obj, info, vma);
 	if (ret)
 		goto out_unpin;
-
-#ifdef __FreeBSD__
-	/*
-	 * After the if() above, we can register the fictitious memory range
-	 * based on the info->fix.smem_* values.
-	 *
-	 * This was handled in register_framebuffer() in the past, but based on
-	 * the values of info->apertures->ranges[0]. However, the `amdgpu`
-	 * driver stopped setting them when it got rid of its specific
-	 * framebuffer initialization to use the generic drm_fb_helper code.
-	 *
-	 * We can't do this in register_framebuffer() anymore because the
-	 * values passed to register_fictitious_range() below are unavailable
-	 * from a generic structure set by both drivers.
-	 */
-	register_fictitious_range(display->drm, info->fix.smem_start, info->fix.smem_len);
-#endif
 
 	drm_fb_helper_fill_info(info, display->drm->fb_helper, sizes);
 
