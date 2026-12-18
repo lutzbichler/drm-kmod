@@ -131,14 +131,6 @@ bool xe_display_bo_fbdev_prefer_stolen(struct xe_device *xe, unsigned int size)
 	if (IS_DGFX(xe))
 		return false;
 
-	/*
-	 * On FreeBSD, register_fictitious_range() requires a valid BAR-backed
-	 * physical address for the framebuffer. System memory objects don't
-	 * have one, causing a crash. Always try stolen memory which is
-	 * accessible through BAR 2, regardless of Wa_22019338487_display.
-	 * This is analogous to the i915 MTL fix that ensures GMADR is
-	 * initialized for shmem framebuffers (intel_ggtt.c).
-	 */
 	if (XE_DEVICE_WA(xe, 22019338487_display))
 		return false;
 

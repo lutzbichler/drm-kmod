@@ -88,16 +88,16 @@ static void mmio_fini(void *arg)
 }
 
 /**
-+ * xe_mmio_probe_early() - Probe and initialize device's MMIO
-+ * @xe: the &xe_device
-+ *
-+ * Map the entire GTTMMADR_BAR and initialize the first tile's MMIO instance.
-+ *
-+ * The first 16MB of the GTTMMADR_BAR always belongs to the root tile, and
-+ * includes: registers (0-4MB), reserved space (4MB-8MB) and GGTT (8MB-16MB).
-+ *
-+ * Return: 0 on success or a negative error code on failure.
-+ */
+ * xe_mmio_probe_early() - Probe and initialize device's MMIO
+ * @xe: the &xe_device
+ *
+ * Map the entire GTTMMADR_BAR and initialize the first tile's MMIO instance.
+ *
+ * The first 16MB of the GTTMMADR_BAR always belongs to the root tile, and
+ * includes: registers (0-4MB), reserved space (4MB-8MB) and GGTT (8MB-16MB).
+ *
+ * Return: 0 on success or a negative error code on failure.
+ */
 int xe_mmio_probe_early(struct xe_device *xe)
 {
 	struct xe_tile *root_tile = xe_device_get_root_tile(xe);

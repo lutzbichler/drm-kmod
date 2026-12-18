@@ -1851,7 +1851,6 @@ exit:
 	return ret;
 }
 
-//#ifdef __linux__
 static int xe_oa_stream_open_ioctl_locked(struct xe_oa *oa,
 					  struct xe_oa_open_param *param)
 {
@@ -1923,7 +1922,6 @@ err_syncobj:
 exit:
 	return ret;
 }
-//#endif
 
 /**
  * xe_oa_timestamp_frequency - Return OA timestamp frequency
