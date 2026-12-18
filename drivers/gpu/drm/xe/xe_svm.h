@@ -6,10 +6,6 @@
 #ifndef _XE_SVM_H_
 #define _XE_SVM_H_
 
-#ifdef __FreeBSD__
-//#include <linux/kconfig.h>
-#endif
-
 #if IS_ENABLED(CONFIG_DRM_XE_GPUSVM)
 
 #include <drm/drm_pagemap.h>

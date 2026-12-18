@@ -1165,22 +1165,3 @@ u64 xe_ggtt_node_size(const struct xe_ggtt_node *node)
 {
 	return node->base.size;
 }
-
-#ifdef __FreeBSD__
-void xe_ggtt_rewrite_fw(struct xe_device *xe, struct xe_bo *bo) {
-	struct xe_tile *tile;
-	u8 id;
-	u16 cache_mode;
-	u16 pat_index;
-	u64 pte;
-
-	cache_mode = bo->flags & XE_BO_FLAG_NEEDS_UC ? XE_CACHE_NONE : XE_CACHE_WB;
-	for_each_tile(tile, xe, id) {
-		if (bo && bo->ggtt_node[id]) {
-		    pat_index = tile_to_xe(tile)->pat.idx[cache_mode];
-			pte = xe_ggtt_encode_pte_flags(tile->mem.ggtt, bo, pat_index);
-			xe_ggtt_map_bo(tile->mem.ggtt, bo->ggtt_node[tile->id], bo, pte);
-		}
-	}
-}
-#endif
