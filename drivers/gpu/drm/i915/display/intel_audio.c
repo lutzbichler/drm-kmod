@@ -926,6 +926,7 @@ void intel_audio_cdclk_change_post(struct drm_i915_private *i915)
 	}
 }
 
+#ifdef __linux__
 static int glk_force_audio_cdclk_commit(struct intel_atomic_state *state,
 					struct intel_crtc *crtc,
 					bool enable)
@@ -983,6 +984,7 @@ retry:
 	drm_modeset_drop_locks(&ctx);
 	drm_modeset_acquire_fini(&ctx);
 }
+#endif
 
 int intel_audio_min_cdclk(const struct intel_crtc_state *crtc_state)
 {
@@ -1031,6 +1033,7 @@ int intel_audio_min_cdclk(const struct intel_crtc_state *crtc_state)
 	return min_cdclk;
 }
 
+#ifdef __linux__
 static unsigned long i915_audio_component_get_power(struct device *kdev)
 {
 	struct intel_display *display = to_intel_display(kdev);
@@ -1239,7 +1242,6 @@ static int i915_audio_component_get_eld(struct device *kdev, int port,
 	return ret;
 }
 
-#ifdef __linux__
 static const struct drm_audio_component_ops i915_audio_component_ops = {
 	.owner		= THIS_MODULE,
 	.get_power	= i915_audio_component_get_power,
@@ -1329,6 +1331,7 @@ static const struct component_ops i915_audio_component_bind_ops = {
  * We ignore any error during registration and continue with reduced
  * functionality (i.e. without HDMI audio).
  */
+#ifdef __linux__
 static void i915_audio_component_init(struct drm_i915_private *i915)
 {
 	u32 aud_freq, aud_freq_init;
@@ -1355,6 +1358,7 @@ static void i915_audio_component_init(struct drm_i915_private *i915)
 	/* init with current cdclk */
 	intel_audio_cdclk_change_post(i915);
 }
+#endif
 
 static void i915_audio_component_register(struct drm_i915_private *i915)
 {
