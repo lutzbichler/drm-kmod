@@ -3,7 +3,7 @@
 SYSDIR?=/usr/src/sys
 .include "${SYSDIR}/conf/kern.opts.mk"
 
-_VALID_KMODS=	dmabuf ttm drm dummygfx i915 amd radeon linuxkpi_video
+_VALID_KMODS=	dmabuf ttm drm dummygfx i915 amd radeon xe linuxkpi_gsc_proxy linuxkpi_video
 
 SUPPORTED_ARCH=	amd64 \
 		i386 \
@@ -29,6 +29,10 @@ DEFAULT_KMODS+=	i915
 
 .if defined(DUMMYGFX)
 _dummygfx = dummygfx
+.endif
+
+.if defined(WITH_GSC_PROXY)
+DEFAULT_KMODS+=	linuxkpi_gsc_proxy
 .endif
 
 .if defined(DEVELOPER)

@@ -53,7 +53,14 @@ linuxkpi/i386
 linuxkpi/x86
 linuxkpi/machine
 linuxkpi/export_syms
+linuxkpi_gsc_proxy/*.h
+linuxkpi_gsc_proxy/*_if.c
+linuxkpi_gsc_proxy/i386
+linuxkpi_gsc_proxy/x86
+linuxkpi_gsc_proxy/machine
+linuxkpi_gsc_proxy/export_syms
 linuxkpi_video/*.h
+linuxkpi_video/*_if.c
 linuxkpi_video/i386
 linuxkpi_video/x86
 linuxkpi_video/machine
