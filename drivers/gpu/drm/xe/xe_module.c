@@ -181,4 +181,7 @@ MODULE_DEPEND(xe, firmware, 1, 1, 1);
 #ifdef CONFIG_DEBUG_FS
 MODULE_DEPEND(xe, lindebugfs, 1, 1, 1);
 #endif
+#ifdef CONFIG_INTEL_MEI_GSC_PROXY
+MODULE_DEPEND(xe, linuxkpi_gsc_proxy, 1, 1, 1);
+#endif
 #endif

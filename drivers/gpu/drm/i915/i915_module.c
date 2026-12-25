@@ -166,4 +166,7 @@ MODULE_DEPEND(i915kms, firmware, 1, 1, 1);
 #ifdef CONFIG_DEBUG_FS
 MODULE_DEPEND(i915kms, lindebugfs, 1, 1, 1);
 #endif
+#ifdef CONFIG_INTEL_MEI_GSC_PROXY
+MODULE_DEPEND(i915kms, linuxkpi_gsc_proxy, 1, 1, 1);
+#endif
 #endif

@@ -388,6 +388,10 @@ CFLAGS+= '-DLINUXKPI_PARAM_PREFIX=i915_' -DDRM_SYSCTL_PARAM_PREFIX=_${KMOD}
 CFLAGS+= ${KCONFIG:C/(.*)/-DCONFIG_\1/}
 CFLAGS+= -DI915
 
+.if defined(WITH_GSC_PROXY)
+CFLAGS+= -DCONFIG_INTEL_MEI_GSC_PROXY
+.endif
+
 # Re-instate -Wno-cast-qual for all files
 # Reason: More or less all files need it due to use of test_bit() macro
 # error: cast from 'const unsigned long *' to 'volatile unsigned long *'
