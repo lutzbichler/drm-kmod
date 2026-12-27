@@ -107,7 +107,7 @@ set_fake_pages(struct drm_device *ddev, unsigned long smem_start, bool enable)
 	struct pci_dev *pdev = to_pci_dev(ddev->dev);
 	unsigned long base, size, new_size;
 	struct pci_map *pm;
-	int bar, ret __unused;
+	int bar, found_bar;
 
 	/* Start with trying to find PCI BAR frame buffer belongs to */
 	for (bar = 0; bar < PCI_STD_NUM_BARS; bar++) {
@@ -115,8 +115,10 @@ set_fake_pages(struct drm_device *ddev, unsigned long smem_start, bool enable)
 			continue;
 		base = pci_resource_start(pdev, bar);
 		size = pci_resource_len(pdev, bar);
-		if (smem_start >= base && smem_start < base + size)
+		if (smem_start >= base && smem_start < base + size) {
+			found_bar = bar;
 			goto found;
+		}
 	}
 
 	/* Then search for largest prefetchable memory BAR */
@@ -131,6 +133,7 @@ set_fake_pages(struct drm_device *ddev, unsigned long smem_start, bool enable)
 			if (new_size > size) {
 				base = pci_resource_start(pdev, bar);
 				size = new_size;
+				found_bar = bar;
 			}
 		}
 	}
@@ -145,7 +148,7 @@ found:
 
 	if (enable) {
 		device_printf(pdev->dev.bsddev, "Graphical aperture: "
-		    "PCI_BAR=%i base=0x%lx size=0x%lx\n", bar, base, size);
+		    "PCI_BAR=%i base=0x%lx size=0x%lx\n", found_bar, base, size);
 		register_fictitious_range(ddev, base, size);
 	} else {
 		unregister_fictitious_range(ddev, base, size);
