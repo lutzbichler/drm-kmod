@@ -49,6 +49,9 @@
 #include "xe_module.h"
 #include "xe_panic.h"
 #include "xe_stolen.h"
+#ifdef __FreeBSD__
+#include "xe_ttm_stolen_mgr.h"
+#endif
 
 /* Ensure drm and display members are placed properly. */
 INTEL_DISPLAY_MEMBER_STATIC_ASSERT(struct xe_device, drm, display);
@@ -200,6 +203,9 @@ void xe_display_register(struct xe_device *xe)
 		return;
 
 	intel_display_driver_register(display);
+#ifdef __FreeBSD__
+	xe_ttm_stolen_free_efifb(xe);
+#endif
 	intel_power_domains_enable(display);
 }
 

@@ -18,4 +18,8 @@ bool xe_ttm_stolen_cpu_access_needs_ggtt(struct xe_device *xe);
 u64 xe_ttm_stolen_io_offset(struct xe_bo *bo, u32 offset);
 u64 xe_ttm_stolen_gpu_offset(struct xe_device *xe);
 
+#ifdef __FreeBSD__
+void xe_ttm_stolen_free_efifb(struct xe_device *xe);
+#endif
+
 #endif

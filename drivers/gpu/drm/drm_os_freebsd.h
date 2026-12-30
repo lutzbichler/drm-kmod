@@ -36,4 +36,6 @@ int register_fictitious_range(struct drm_device *ddev, vm_paddr_t start, vm_padd
 void unregister_fictitious_range(struct drm_device *ddev, vm_paddr_t start, vm_paddr_t end);
 void set_fake_pages(struct drm_device *ddev, unsigned long smem_start, bool enable);
 
+bool get_efifb_range(u64 *phys_base, u64 *size);
+
 #endif /* _DRM_OS_FREEBSD_H_ */

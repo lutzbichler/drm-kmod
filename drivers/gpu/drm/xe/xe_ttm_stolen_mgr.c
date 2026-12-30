@@ -35,6 +35,9 @@ struct xe_ttm_stolen_mgr {
 	resource_size_t stolen_base;
 
 	void __iomem *mapping;
+#ifdef __FreeBSD__
+    struct xe_bo *efifb_bo;
+#endif
 };
 
 static inline struct xe_ttm_stolen_mgr *
@@ -215,6 +218,59 @@ static u64 detect_stolen(struct xe_device *xe, struct xe_ttm_stolen_mgr *mgr)
 #endif
 }
 
+#ifdef __FreeBSD__
+static void xe_ttm_stolen_alloc_efifb(struct xe_device *xe,
+	u64 stolen_size)
+{
+	struct ttm_resource_manager *ttm_mgr = ttm_manager_type(&xe->ttm, XE_PL_STOLEN);
+	struct xe_ttm_stolen_mgr *mgr = to_stolen_mgr(ttm_mgr);
+	struct xe_bo *fb_bo;
+	u64 base, size;
+
+	if (mgr && mgr->io_base && get_efifb_range(&base, &size) &&
+		base >= mgr->io_base && base < mgr->io_base + stolen_size) {
+		u64 offset = round_down(base - mgr->io_base, PAGE_SIZE);
+		size = min_t(u64, stolen_size - offset,
+			round_up(base + size - (mgr->io_base + offset),	PAGE_SIZE));
+
+		fb_bo = xe_bo_create_pin_map_at_novm(xe,
+			xe_device_get_root_tile(xe), size, offset, ttm_bo_type_kernel,
+			XE_BO_FLAG_STOLEN, PAGE_SIZE, false);
+
+		if (!IS_ERR(fb_bo)) {
+			drm_info(&xe->drm,
+				"Reserved %llu bytes at offset 0x%llx of stolen memory "
+				"for efifb\n", size, offset);
+			mgr->efifb_bo = fb_bo;
+		}
+	}
+}
+
+void xe_ttm_stolen_free_efifb(struct xe_device *xe)
+{
+	struct ttm_resource_manager *ttm_mgr = ttm_manager_type(&xe->ttm, XE_PL_STOLEN);
+	struct xe_ttm_stolen_mgr *mgr = to_stolen_mgr(ttm_mgr);
+
+	if (mgr && mgr->efifb_bo) {
+		xe_bo_unpin_map_no_vm(mgr->efifb_bo);
+		mgr->efifb_bo = NULL;
+		drm_info(&xe->drm, "Cancelled the reservation of stolen memory "
+			"for efifb\n");
+	}
+}
+#endif
+
+static void xe_ttm_stolen_mgr_fini(struct drm_device *dev, void *arg)
+{
+	struct xe_device *xe = to_xe_device(dev);
+
+#ifdef __FreeBSD__
+	xe_ttm_stolen_free_efifb(xe);
+#endif
+
+	ttm_range_man_fini_nocheck(&xe->ttm, XE_PL_STOLEN);
+}
+
 int xe_ttm_stolen_mgr_init(struct xe_device *xe)
 {
 	struct pci_dev *pdev = to_pci_dev(xe->drm.dev);
@@ -261,6 +317,10 @@ int xe_ttm_stolen_mgr_init(struct xe_device *xe)
 
 	if (io_size)
 		mgr->mapping = devm_ioremap_wc(&pdev->dev, mgr->io_base, io_size);
+
+#ifdef __FreeBSD__
+	xe_ttm_stolen_alloc_efifb(xe, stolen_size);
+#endif
 
 	return 0;
 }

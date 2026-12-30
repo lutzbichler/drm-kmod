@@ -1,6 +1,9 @@
 #include <sys/types.h>
 #include <sys/bus.h>
 #include <sys/reboot.h>
+#include <sys/linker.h>
+
+#include <machine/metadata.h>
 
 #include <dev/pci/pcivar.h>
 
@@ -153,6 +156,28 @@ found:
 	} else {
 		unregister_fictitious_range(ddev, base, size);
 	}
+}
+
+bool
+get_efifb_range(u64 *phys_base, u64 *size)
+{
+	caddr_t kmdp;
+	struct efi_fb *efifb;
+
+	kmdp = preload_search_by_type("elf kernel");
+	if (kmdp == NULL)
+		kmdp = preload_search_by_type("elf64 kernel");
+	if (kmdp == NULL)
+		return false;
+
+	efifb = (struct efi_fb *)preload_search_info(kmdp,
+	    MODINFO_METADATA | MODINFOMD_EFI_FB);
+	if (efifb == NULL || efifb->fb_addr == 0 || efifb->fb_size == 0)
+		return false;
+
+	*phys_base = efifb->fb_addr;
+	*size = efifb->fb_size;
+	return true;
 }
 
 /* Framebuffer related code */
