@@ -27,6 +27,10 @@ DEFAULT_KMODS=	dmabuf		\
 DEFAULT_KMODS+=	i915
 .endif
 
+.if ${MACHINE_ARCH} == "amd64"
+DEFAULT_KMODS+=	xe
+.endif
+
 .if defined(DUMMYGFX)
 _dummygfx = dummygfx
 .endif
